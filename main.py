@@ -25,6 +25,8 @@ OUTPUT_PATH = "/output/entry.txt"
 def main() -> None:
     text = REVIEW.strip()
     assert 1 <= len(text) <= 199, f"entry is {len(text)} characters"
+    # Keep the line safely inside the byte budget too.
+    assert len(text.encode("utf-8")) <= 250, "entry exceeds 250 UTF-8 bytes"
     assert "\n" not in text, "entry must be a single line"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
